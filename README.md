@@ -123,7 +123,10 @@ src/main/java/cl/gaspro/gaspro_backend
 .\mvnw.cmd test
 ```
 
-Ejecuta las pruebas unitarias de `UsuarioService` y `BoletaService` (19 pruebas) con JUnit 5 y Mockito.
+Ejecuta 19 pruebas:
+
+- 18 pruebas unitarias con JUnit 5 y Mockito (`UsuarioService` y `BoletaService`), que no usan la base de datos.
+- 1 prueba de arranque de la aplicación, que necesita MySQL y el archivo `application-local.properties` configurados.
 
 ## Frontend
 
