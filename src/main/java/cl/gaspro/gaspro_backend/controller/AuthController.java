@@ -4,12 +4,15 @@ import cl.gaspro.gaspro_backend.dto.AuthResponse;
 import cl.gaspro.gaspro_backend.dto.LoginRequest;
 import cl.gaspro.gaspro_backend.dto.RefreshRequest;
 import cl.gaspro.gaspro_backend.dto.RegistroRequest;
+import cl.gaspro.gaspro_backend.dto.UsuarioResponse;
+import cl.gaspro.gaspro_backend.model.Usuario;
 import cl.gaspro.gaspro_backend.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -37,5 +40,11 @@ public class AuthController {
     @Operation(summary = "Renovar el access token con un refresh token")
     public AuthResponse refresh(@Valid @RequestBody RefreshRequest datos) {
         return authService.renovar(datos);
+    }
+
+    @GetMapping("/me")
+    @Operation(summary = "Datos del usuario autenticado")
+    public UsuarioResponse me(@AuthenticationPrincipal Usuario usuario) {
+        return UsuarioResponse.desde(usuario);
     }
 }
