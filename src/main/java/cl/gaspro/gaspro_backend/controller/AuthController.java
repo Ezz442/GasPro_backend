@@ -2,11 +2,13 @@ package cl.gaspro.gaspro_backend.controller;
 
 import cl.gaspro.gaspro_backend.dto.AuthResponse;
 import cl.gaspro.gaspro_backend.dto.LoginRequest;
+import cl.gaspro.gaspro_backend.dto.PerfilRequest;
 import cl.gaspro.gaspro_backend.dto.RefreshRequest;
 import cl.gaspro.gaspro_backend.dto.RegistroRequest;
 import cl.gaspro.gaspro_backend.dto.UsuarioResponse;
 import cl.gaspro.gaspro_backend.model.Usuario;
 import cl.gaspro.gaspro_backend.service.AuthService;
+import cl.gaspro.gaspro_backend.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final UsuarioService usuarioService;
 
     @PostMapping("/registro")
     @ResponseStatus(HttpStatus.CREATED)
@@ -46,5 +49,12 @@ public class AuthController {
     @Operation(summary = "Datos del usuario autenticado")
     public UsuarioResponse me(@AuthenticationPrincipal Usuario usuario) {
         return UsuarioResponse.desde(usuario);
+    }
+
+    @PutMapping("/me")
+    @Operation(summary = "Actualizar el perfil del usuario autenticado")
+    public UsuarioResponse actualizarPerfil(@AuthenticationPrincipal Usuario usuario,
+                                            @Valid @RequestBody PerfilRequest datos) {
+        return usuarioService.actualizarPerfil(usuario.getId(), datos);
     }
 }

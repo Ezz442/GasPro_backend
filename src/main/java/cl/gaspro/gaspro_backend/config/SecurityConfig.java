@@ -56,6 +56,7 @@ public class SecurityConfig {
 
                         // Cualquier usuario con sesion: sus compras y su perfil
                         .requestMatchers(HttpMethod.GET, "/api/v1/boletas/mias", "/api/v1/auth/me").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/auth/me").authenticated()
 
                         // Vendedor y administrador: ver ordenes (lista y detalle)
                         .requestMatchers(HttpMethod.GET, "/api/v1/boletas", "/api/v1/boletas/**")

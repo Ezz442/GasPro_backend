@@ -1,5 +1,6 @@
 package cl.gaspro.gaspro_backend.service;
 
+import cl.gaspro.gaspro_backend.dto.PerfilRequest;
 import cl.gaspro.gaspro_backend.dto.UsuarioRequest;
 import cl.gaspro.gaspro_backend.dto.UsuarioResponse;
 import cl.gaspro.gaspro_backend.exception.RecursoNoEncontradoException;
@@ -114,6 +115,21 @@ class UsuarioServiceTest {
         assertThrows(ReglaNegocioException.class,
                 () -> usuarioService.actualizar(1L, solicitud(null, Rol.CLIENTE), admin));
         verify(usuarioRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("Actualizar perfil cambia nombre, apellidos y direccion, pero no el rol")
+    void actualizarPerfil_cambiaDatosBasicos() {
+        Usuario existente = usuarioConId(3L, Rol.CLIENTE);
+        when(usuarioRepository.findById(3L)).thenReturn(Optional.of(existente));
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        usuarioService.actualizarPerfil(3L,
+                new PerfilRequest("Fernanda", "Núñez Soto", "Camino Real 900", null, null));
+
+        assertEquals("Fernanda", existente.getNombre());
+        assertEquals("Camino Real 900", existente.getDireccion());
+        assertEquals(Rol.CLIENTE, existente.getRol());
     }
 
     @Test
