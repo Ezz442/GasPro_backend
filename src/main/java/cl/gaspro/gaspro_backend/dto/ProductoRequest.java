@@ -8,11 +8,11 @@ import jakarta.validation.constraints.Size;
 
 public record ProductoRequest(
         @NotBlank(message = "El codigo es obligatorio")
-        @Size(max = 10, message = "El codigo admite maximo 10 caracteres")
+        @Size(min = 3, max = 10, message = "El codigo debe tener entre 3 y 10 caracteres")
         String codigo,
 
         @NotBlank(message = "El nombre es obligatorio")
-        @Size(max = 150, message = "El nombre admite maximo 150 caracteres")
+        @Size(max = 100, message = "El nombre admite maximo 100 caracteres")
         String nombre,
 
         @Size(max = 500, message = "La descripcion admite maximo 500 caracteres")
@@ -33,7 +33,6 @@ public record ProductoRequest(
         @Min(value = 0, message = "El stock no puede ser negativo")
         Integer stock,
 
-        @NotNull(message = "El stock critico es obligatorio")
         @Min(value = 0, message = "El stock critico no puede ser negativo")
         Integer stockCritico,
 
