@@ -90,7 +90,7 @@ public class ProductoService {
         producto.setPrecioResidencial(datos.precioResidencial());
         producto.setPrecioComercial(datos.precioComercial());
         producto.setStock(datos.stock());
-        producto.setStockCritico(datos.stockCritico());
+        producto.setStockCritico(datos.stockCritico() == null ? 0 : datos.stockCritico());
         producto.setDescuento(datos.descuento() == null ? 0 : datos.descuento());
         producto.setImagen(datos.imagen());
         producto.setCategoria(categoria);
