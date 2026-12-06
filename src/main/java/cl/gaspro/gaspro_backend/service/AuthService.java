@@ -50,6 +50,7 @@ public class AuthService {
         usuario.setRegion(datos.region());
         usuario.setComuna(datos.comuna());
         usuario.setDireccion(datos.direccion());
+        usuario.setFechaNacimiento(datos.fechaNacimiento());
         usuarioRepository.save(usuario);
 
         return respuesta(usuario);

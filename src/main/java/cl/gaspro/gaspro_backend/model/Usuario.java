@@ -3,6 +3,8 @@ package cl.gaspro.gaspro_backend.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "usuario")
 @Getter
@@ -18,13 +20,13 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 9)
     private String run;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 50)
     private String nombre;
 
     @Column(nullable = false, length = 100)
     private String apellidos;
 
-    @Column(nullable = false, unique = true, length = 150)
+    @Column(nullable = false, unique = true, length = 100)
     private String correo;
 
     @Column(nullable = false, length = 60)
@@ -40,6 +42,10 @@ public class Usuario {
     @Column(length = 100)
     private String comuna;
 
-    @Column(length = 200)
+    @Column(length = 300)
     private String direccion;
+
+    // Opcional
+    @Column(name = "fecha_nacimiento")
+    private LocalDate fechaNacimiento;
 }

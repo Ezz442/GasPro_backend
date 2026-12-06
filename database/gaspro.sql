@@ -37,14 +37,15 @@ CREATE TABLE producto (
 CREATE TABLE usuario (
     id        BIGINT AUTO_INCREMENT PRIMARY KEY,
     run       VARCHAR(9)   NOT NULL UNIQUE,
-    nombre    VARCHAR(100) NOT NULL,
+    nombre    VARCHAR(50)  NOT NULL,
     apellidos VARCHAR(100) NOT NULL,
-    correo    VARCHAR(150) NOT NULL UNIQUE,
+    correo    VARCHAR(100) NOT NULL UNIQUE,
     clave     VARCHAR(60)  NOT NULL,            -- hash BCrypt
     rol       ENUM('ADMINISTRADOR','VENDEDOR','CLIENTE') NOT NULL DEFAULT 'CLIENTE',
     region    VARCHAR(100),
     comuna    VARCHAR(100),
-    direccion VARCHAR(200)
+    direccion VARCHAR(300),
+    fecha_nacimiento DATE                        -- opcional
 );
 
 -- ---------- 4. BOLETA ----------

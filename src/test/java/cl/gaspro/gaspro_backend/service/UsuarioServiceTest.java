@@ -39,8 +39,8 @@ class UsuarioServiceTest {
     private UsuarioService usuarioService;
 
     private UsuarioRequest solicitud(String clave, Rol rol) {
-        return new UsuarioRequest("176543210", "Camila", "Rojas Pino", "camila.rojas@gaspro.cl",
-                clave, rol, "Región de Ñuble", "Chillán", "Av. Libertad 100");
+        return new UsuarioRequest("176543210", "Camila", "Rojas Pino", "camila.rojas@duoc.cl",
+                clave, rol, "Región de Ñuble", "Chillán", "Av. Libertad 100", null);
     }
 
     private Usuario usuarioConId(Long id, Rol rol) {
@@ -49,7 +49,7 @@ class UsuarioServiceTest {
         u.setRun("176543210");
         u.setNombre("Camila");
         u.setApellidos("Rojas Pino");
-        u.setCorreo("camila.rojas@gaspro.cl");
+        u.setCorreo("camila.rojas@duoc.cl");
         u.setClave("HASH_VIEJO");
         u.setRol(rol);
         return u;
@@ -58,7 +58,7 @@ class UsuarioServiceTest {
     @Test
     @DisplayName("Crear usuario guarda la clave hasheada y el rol indicado")
     void crear_guardaClaveHasheada() {
-        when(usuarioRepository.existsByCorreo("camila.rojas@gaspro.cl")).thenReturn(false);
+        when(usuarioRepository.existsByCorreo("camila.rojas@duoc.cl")).thenReturn(false);
         when(usuarioRepository.existsByRun("176543210")).thenReturn(false);
         when(passwordEncoder.encode("vendedor2")).thenReturn("HASH_NUEVO");
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -69,13 +69,13 @@ class UsuarioServiceTest {
         verify(usuarioRepository).save(captor.capture());
         assertEquals("HASH_NUEVO", captor.getValue().getClave());
         assertEquals(Rol.VENDEDOR, captor.getValue().getRol());
-        assertEquals("camila.rojas@gaspro.cl", respuesta.correo());
+        assertEquals("camila.rojas@duoc.cl", respuesta.correo());
     }
 
     @Test
     @DisplayName("Crear usuario con correo repetido lanza excepcion y no guarda")
     void crear_correoDuplicado_lanzaExcepcion() {
-        when(usuarioRepository.existsByCorreo("camila.rojas@gaspro.cl")).thenReturn(true);
+        when(usuarioRepository.existsByCorreo("camila.rojas@duoc.cl")).thenReturn(true);
 
         assertThrows(ReglaNegocioException.class,
                 () -> usuarioService.crear(solicitud("vendedor2", Rol.VENDEDOR)));
@@ -96,7 +96,7 @@ class UsuarioServiceTest {
         Usuario existente = usuarioConId(6L, Rol.VENDEDOR);
         Usuario admin = usuarioConId(1L, Rol.ADMINISTRADOR);
         when(usuarioRepository.findById(6L)).thenReturn(Optional.of(existente));
-        when(usuarioRepository.findByCorreo("camila.rojas@gaspro.cl")).thenReturn(Optional.of(existente));
+        when(usuarioRepository.findByCorreo("camila.rojas@duoc.cl")).thenReturn(Optional.of(existente));
         when(usuarioRepository.findByRun("176543210")).thenReturn(Optional.of(existente));
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(inv -> inv.getArgument(0));
 
