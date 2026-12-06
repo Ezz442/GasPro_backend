@@ -2,6 +2,8 @@ package cl.gaspro.gaspro_backend.dto;
 
 import cl.gaspro.gaspro_backend.model.Usuario;
 
+import java.time.LocalDate;
+
 public record UsuarioResponse(
         Long id,
         String run,
@@ -11,7 +13,8 @@ public record UsuarioResponse(
         String rol,
         String region,
         String comuna,
-        String direccion
+        String direccion,
+        LocalDate fechaNacimiento
 ) {
 
     public static UsuarioResponse desde(Usuario usuario) {
@@ -24,6 +27,7 @@ public record UsuarioResponse(
                 usuario.getRol().name(),
                 usuario.getRegion(),
                 usuario.getComuna(),
-                usuario.getDireccion());
+                usuario.getDireccion(),
+                usuario.getFechaNacimiento());
     }
 }

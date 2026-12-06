@@ -111,5 +111,6 @@ public class UsuarioService {
         usuario.setRegion(datos.region());
         usuario.setComuna(datos.comuna());
         usuario.setDireccion(datos.direccion());
+        usuario.setFechaNacimiento(datos.fechaNacimiento());
     }
 }
